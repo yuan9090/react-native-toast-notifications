@@ -1,6 +1,6 @@
 {
-  "name": "react-native-toast-notifications",
-  "version": "3.4.0",
+  "name": "@iftek/react-native-toast-notifications",
+  "version": "3.5.0",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
   "types": "lib/typescript/index.d.ts",
@@ -10,11 +10,14 @@
     "lib"
   ],
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": {
     "name": "Alireza Rezania",
     "email": "alireza.rzna@gmail.com"
   },
-  "homepage": "https://github.com/arnnis/react-native-toast-notifications#readme",
+  "homepage": "https://github.com/yuan9090/react-native-toast-notifications#readme",
   "peerDependencies": {
     "react": "*",
     "react-native": "*"

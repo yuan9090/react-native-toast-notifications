@@ -2,7 +2,7 @@ import { StatusBar } from "expo-status-bar";
 import React, { useRef } from "react";
 import { StyleSheet, Text, View, TextInput } from "react-native";
 
-import { useToast, Toast} from "react-native-toast-notifications";
+import { useToast, Toast} from "@iftek/react-native-toast-notifications";
 
 const Home = () => {
   const toast = useToast();

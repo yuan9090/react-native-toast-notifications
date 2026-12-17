@@ -1,4 +1,7 @@
-# react-native-toast-notifications
+# @iftek/react-native-toast-notifications
+
+- Forked from [react-native-toast-notifications](https://github.com/arnnis/react-native-toast-notifications)
+- Added `Toast.success`, `Toast.danger`, `Toast.warning`
 
 [![Version][version-badge]][package]
 [![MIT License][license-badge]][license]
@@ -23,7 +26,7 @@ Toast component for React Native, supports Android, IOS and Web
 Open a Terminal in the project root and run:
 
 ```sh
-yarn add react-native-toast-notifications
+yarn add @iftek/react-native-toast-notifications
 ```
 
 ## Usage
@@ -31,13 +34,13 @@ yarn add react-native-toast-notifications
 Wrap your app in the `ToastProvider`, which provides context for the Toast hook.
 
 ```js
-import { ToastProvider } from 'react-native-toast-notifications'
+import { ToastProvider } from '@iftek/react-native-toast-notifications'
 
 export default function App() {
   return (
     <ToastProvider>
       <RestOfYourApp />
-    <ToastProvider/>
+    </ToastProvider>
   );
 }
 ```
@@ -45,7 +48,7 @@ export default function App() {
 Then use hook like this everywhere in your app:
 
 ```js
-import { useToast } from "react-native-toast-notifications";
+import { useToast } from "@iftek/react-native-toast-notifications";
 
 const Component = () => {
   const toast = useToast();
@@ -107,7 +110,6 @@ There are lots of props to customize your toast or your can use renderToast to i
     animationDuration={250}
     successColor="green"
     dangerColor="red"
-    dangerColor="red"
     warningColor="orange"
     normalColor="gray"
     icon={<Icon />}
@@ -119,10 +121,10 @@ There are lots of props to customize your toast or your can use renderToast to i
     offsetTop={30}
     offsetBottom={40}
     swipeEnabled={true}
-    renderToast={(toastOptions) => JSX.Element} implement custom toast component.
+    renderToast={(toastOptions) => JSX.Element} // implement custom toast component
 >
 ...
-</>
+</ToastProvider>
 ```
 
 ### Custom toast types
@@ -140,7 +142,7 @@ You can implement your own custom types or overwrite the existing ones
     }}
 >
 ...
-</>
+</ToastProvider>
 
 // You can pass other data to your custom toast using data property in show method.
 toast.show("Show custom toast", {data: { title: 'Toast title' }})
@@ -150,13 +152,14 @@ toast.show("Show custom toast", {data: { title: 'Toast title' }})
 
 ### - How to call toast outside React components?
 
-To call toasts everywhere (even outside of React components like in redux actions), After you wrapped your app in `ToastProvider`, You can use the `Toast` import to call toasts everywhre.
+To call toasts everywhere (even outside of React components like in redux actions), After you wrapped your app in `ToastProvider`, You can use the `Toast` import to call toasts everywhere.
 
 ```js
-import {Toast} from "react-native-toast-notifications";
+import {Toast} from "@iftek/react-native-toast-notifications";
 
 // you can call this everywhere
 Toast.show('toast message')
+Toast.success('success message')
 ```
 
 
@@ -166,23 +169,23 @@ The Modal component is a native view that sits on top of the rest of react-nativ
 
 As a workaround you can put toast inside modal like this:
 
-```
-import Toast from "react-native-toast-notifications";
+```js
+import Toast from "@iftek/react-native-toast-notifications";
 
-export Component = () => {
+export const Component = () => {
     const toastRef = useRef();
     return (
         <Modal>
             .....
             <Toast ref={toastRef} />
         </Modal>
-
-}
+    );
+};
 ```
 
 ## Contributing
 
-Pull request are welcome.
+Pull requests are welcome.
 
 While developing, you can run the [example app](/example) to test your changes.
 
@@ -190,17 +193,13 @@ While developing, you can run the [example app](/example) to test your changes.
 
 If this project helped you reduce time to develop, you can buy me a cup of coffee :)
 
-<a href="https://www.buymeacoffee.com/arnnis" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-red.png" alt="Buy Me A Coffee" height="50" ></a>
-
-## Hire
-
-Looking for a React/React-Native Expert? Email at alirezarzna@gmail.com
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/yuan9090)
 
 ## License
 
 MIT
 
-[version-badge]: https://img.shields.io/npm/v/react-native-toast-notifications.svg?style=flat-square
-[package]: https://www.npmjs.com/package/react-native-toast-notifications
+[version-badge]: https://img.shields.io/npm/v/@iftek/react-native-toast-notifications.svg?style=flat-square
+[package]: https://www.npmjs.com/package/@iftek/react-native-toast-notifications
 [license-badge]: https://img.shields.io/static/v1?label=License&message=MIT&color=success&style=flat-square
-[license]: https://github.com/arnnis/react-native-toast-notifications/blob/master/LICENSE
+[license]: https://github.com/yuan9090/react-native-toast-notifications/blob/master/LICENSE
